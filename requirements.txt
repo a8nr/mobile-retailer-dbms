@@ -1,1 +1,2 @@
-mysql-connector-python
+streamlit>=1.40
+pandas

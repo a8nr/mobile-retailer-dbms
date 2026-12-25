@@ -1,26 +1,13 @@
 # Mobile Retailer DBMS
 
-A database for a mobile phone retail store, built with MySQL and Python. It started as an individual project for the CSCE 351 Database Systems course at the University of Hail.
+An interactive store system built with Python, Streamlit and SQLite, based on a university database course project (originally MySQL).
 
-## Schema
+Features: sales dashboard, sales that update stock, product search, adding products and customers, invoice history.
 
-```mermaid
-erDiagram
-    CATEGORY ||--o{ PRODUCT : contains
-    CUSTOMER ||--o{ SALES_INVOICE : makes
-    EMPLOYEE ||--o{ SALES_INVOICE : processes
-    SALES_INVOICE ||--o{ INVOICE_ITEM : has
-    PRODUCT ||--o{ INVOICE_ITEM : "appears in"
-```
+The app adds an `Invoice_Item` table to the original design to link invoices with products.
 
-## Files
+Demo data is fictional and resets on each new session.
 
-- `schema.sql`: tables and sample data
-- `queries.sql`: example JOIN and aggregate queries
-- `main.py`: prints products and invoices
-
-## How to run
-
-1. Run `schema.sql` in MySQL Workbench.
-2. `pip install -r requirements.txt`
-3. `python main.py`
+## Run
+    pip install -r requirements.txt
+    streamlit run app.py
